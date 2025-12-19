@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/messages";
+const API_URL = import.meta.env.VITE_API_URL + "/messages";
 
 export async function sendMessage(data) {
   const res = await fetch(API_URL, {
@@ -18,5 +18,10 @@ export async function sendMessage(data) {
 
 export async function getMessages() {
   const res = await fetch(API_URL);
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch messages");
+  }
+
   return res.json();
 }
